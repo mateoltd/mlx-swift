@@ -113,6 +113,14 @@ public enum DType: Hashable, Sendable, CaseIterable {
         mlx_dtype_size(cmlxDtype)
     }
 
+    /// A scalar array containing the largest finite value for this floating-point dtype.
+    public var greatestFiniteMagnitudeArray: MLXArray {
+        guard let info = finfo else {
+            fatalError("greatestFiniteMagnitudeArray requires a floating-point dtype, got \(self)")
+        }
+        return MLXArray(info.max, dtype: self)
+    }
+
     /// For floating point values return the floating point info, similar to `numpy.finfo`.
     public var finfo: FInfo? {
         isFloatingPoint ? FInfo(dtype: self) : nil
